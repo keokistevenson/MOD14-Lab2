@@ -9,8 +9,14 @@ router.post('/register', async (req, res) => {
     const token = signToken(user);
     res.status(201).json({ token, user });
   } catch (err) {
-    res.status(400).json(err);
-  }
+  console.error(err);
+  res.status(400).json({
+    name: err.name,
+    message: err.message,
+    errors: err.errors,
+    code: err.code,
+  });
+}
 });
  
 // POST /api/users/login - Authenticate a user and return a token

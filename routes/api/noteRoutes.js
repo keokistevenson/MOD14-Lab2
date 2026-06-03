@@ -62,7 +62,10 @@ router.put('/:id', async (req, res) => {
 
     const updatedNote = await Note.findByIdAndUpdate(
       req.params.id,
-      req.body,
+      {
+        title: req.body.title,
+        content: req.body.content,
+      },
       { new: true, runValidators: true }
     );
 
